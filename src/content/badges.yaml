@@ -1,0 +1,80 @@
+- id: aws-certified-solutions-architect-associate
+  order: 1
+  name: AWS Certified Solutions Architect – Associate
+  issuer: Amazon Web Services
+  image: https://images.credly.com/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png
+  url: https://www.credly.com/badges/a46b9534-11d4-4b6c-aa54-74b9a9f14dce
+  en:
+    date: Valid through Apr 2029
+  es:
+    date: Válida hasta abr 2029
+- id: aws-certified-ai-practitioner
+  order: 2
+  name: AWS Certified AI Practitioner
+  issuer: Amazon Web Services
+  image: https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png
+  url: https://www.credly.com/badges/31e3812f-a168-490b-b83c-4c97b1500c4a
+  en:
+    date: Valid through Nov 2028
+  es:
+    date: Válida hasta nov 2028
+- id: microsoft-certified-azure-ai-fundamentals
+  order: 3
+  name: "Microsoft Certified: Azure AI Fundamentals"
+  issuer: Microsoft
+  image: https://images.credly.com/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png
+  url: https://www.credly.com/badges/d95cf7cd-1afb-41cb-a6f2-24af58838768
+  en:
+    date: Issued Jul 2025
+  es:
+    date: Emitida jul 2025
+- id: aws-certified-cloud-practitioner
+  order: 4
+  name: AWS Certified Cloud Practitioner
+  issuer: Amazon Web Services
+  image: https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png
+  url: https://www.credly.com/badges/f707cb64-d324-4ab5-a380-2bb70c525ad4
+  en:
+    date: Valid through Oct 2028
+  es:
+    date: Válida hasta oct 2028
+- id: azure-machine-learning-and-mlops-proficient
+  order: 5
+  name: Azure Machine Learning and MLOps — Proficient
+  issuer: Microsoft
+  image: https://images.credly.com/images/c5e0f77c-d182-4c6a-97a9-334f8804e569/blob
+  url: https://www.credly.com/badges/1783e063-e49f-405b-89cc-fea9f0e33298
+  en:
+    date: Issued Apr 2026
+  es:
+    date: Emitida abr 2026
+- id: microsoft-fabric-analytics-proficient
+  order: 6
+  name: "Microsoft Fabric: Analytics — Proficient"
+  issuer: Microsoft
+  image: https://images.credly.com/images/54891bfd-985f-4d80-8881-75bfba72379d/blob
+  url: https://www.credly.com/badges/7e2c050d-91bd-40f5-be49-dcd657ea0f8a
+  en:
+    date: Issued Apr 2026
+  es:
+    date: Emitida abr 2026
+- id: artificial-intelligence-fundamentals
+  order: 7
+  name: Artificial Intelligence Fundamentals
+  issuer: IBM SkillsBuild
+  image: https://images.credly.com/images/82b908e1-fdcd-4785-9d32-97f11ccbcf08/image.png
+  url: https://www.credly.com/badges/4a18c42b-40ff-4263-951e-0292413452c9
+  en:
+    date: Issued May 2025
+  es:
+    date: Emitida may 2025
+- id: aws-cloud-quest-cloud-practitioner-training-badge
+  order: 8
+  name: "AWS Cloud Quest: Cloud Practitioner — Training Badge"
+  issuer: Amazon Web Services
+  image: https://images.credly.com/images/30816e43-2550-4e1c-be22-3f03c5573bb9/blob
+  url: https://www.credly.com/badges/17319f37-0176-40da-8fe4-17a17426ee36
+  en:
+    date: Issued Jul 2025
+  es:
+    date: Emitida jul 2025

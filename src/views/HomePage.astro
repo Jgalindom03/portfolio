@@ -1,0 +1,50 @@
+---
+import Certifications from "../components/sections/Certifications.astro";
+import Contact from "../components/sections/Contact.astro";
+import Education from "../components/sections/Education.astro";
+import Experience from "../components/sections/Experience.astro";
+import Hero from "../components/sections/Hero.astro";
+import Profile from "../components/sections/Profile.astro";
+import Projects from "../components/sections/Projects.astro";
+import ProofStrip from "../components/sections/ProofStrip.astro";
+import Results from "../components/sections/Results.astro";
+import Toolkit from "../components/sections/Toolkit.astro";
+import type { Locale } from "../i18n";
+import { getDictionary } from "../i18n/ui";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getBadges, getCourses, getExperience, getProjects, getToolkit } from "../lib/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getDictionary(lang);
+const [projects, experience, badges, courses, toolkit] = await Promise.all([
+  getProjects(lang),
+  getExperience(lang),
+  getBadges(lang),
+  getCourses(lang),
+  getToolkit(lang),
+]);
+---
+
+<BaseLayout lang={lang} title={t.meta.title} description={t.meta.description} path="">
+  <div id="portfolio-content">
+    <Hero lang={lang} />
+    <ProofStrip
+      lang={lang}
+      employers={experience.length}
+      builds={projects.length}
+      credentials={badges.length + courses.length}
+    />
+    <Profile lang={lang} />
+    <Experience lang={lang} items={experience} />
+    <Projects lang={lang} projects={projects} />
+    <Results lang={lang} />
+    <Certifications lang={lang} badges={badges} courses={courses} />
+    <Toolkit lang={lang} groups={toolkit} />
+    <Education lang={lang} />
+    <Contact lang={lang} />
+  </div>
+</BaseLayout>

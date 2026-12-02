@@ -1,0 +1,37 @@
+order: 4
+category: professional
+artwork: generic
+en:
+  title: Multi-agent commercial assistant
+  summary: Specialists for product, stock, offers, financing, dealers, test drives, video appointments and leads.
+  problem: Commercial questions span several tools and must retain configuration and conversation context.
+  approach: Graph with specialist assistants and tools for catalogue, configuration, locations, offers and lead events.
+  result: Local demonstration of the inspected workflow with an entirely fictional catalogue and commercial data.
+  technologies:
+    - Python
+    - LangGraph
+    - Azure
+    - Tool orchestration
+    - API integration
+  demoNote: External tools are replaced with local sample services. No real lead or booking is created.
+  preview:
+    - Commercial assistant
+    - Catalogue → Configuration → Request
+    - Sample products and operations
+es:
+  title: Asistente comercial multiagente
+  summary: Especialistas de producto, stock, ofertas, financiación, concesionarios, pruebas, videollamadas y leads.
+  problem: Las consultas comerciales atraviesan varias herramientas y deben conservar la configuración y el contexto.
+  approach: Grafo con asistentes especializados y herramientas para catálogo, configuración, ubicaciones, ofertas y registro de interés.
+  result: Demostración local del flujo inspeccionado, con catálogo y datos comerciales completamente ficticios.
+  technologies:
+    - Python
+    - LangGraph
+    - Azure
+    - Tool orchestration
+    - API integration
+  demoNote: Las herramientas externas se sustituyen por servicios locales de muestra. No se crea ningún lead ni reserva real.
+  preview:
+    - Asistente comercial
+    - Catálogo → Configuración → Solicitud
+    - Productos y operaciones de muestra

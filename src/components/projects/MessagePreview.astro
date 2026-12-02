@@ -1,0 +1,32 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import type { ProjectView } from "../../lib/content";
+
+interface Props {
+  lang: Locale;
+  conversation: NonNullable<ProjectView["conversation"]>;
+}
+
+const { lang, conversation } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<div class="message-preview">
+  <div class="message-preview-top">
+    <span class="message-avatar" aria-hidden="true">
+      JG
+    </span>
+    <span>
+      <strong>{t.message.title}</strong>
+      <small>{conversation.handoff}</small>
+    </span>
+    <span class="message-status" role="img" aria-label={conversation.handoff}>
+      ●
+    </span>
+  </div>
+  <div class="message-thread">
+    <p class="message-bubble message-in">{conversation.user}</p>
+    <p class="message-bubble message-out">{conversation.bot}</p>
+  </div>
+</div>

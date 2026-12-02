@@ -1,0 +1,54 @@
+---
+import type { Locale } from "../../i18n";
+import { format, getDictionary } from "../../i18n/ui";
+import Icon from "../Icon.astro";
+
+interface Props {
+  lang: Locale;
+  id: string;
+  steps: { stage: string; copy: string }[];
+}
+
+const { lang, id, steps } = Astro.props;
+const t = getDictionary(lang);
+const total = steps.length;
+const [first] = steps;
+---
+
+<div
+  class="workflow-preview"
+  data-workflow-preview={id}
+  data-step="0"
+  data-steps={JSON.stringify(steps)}
+  data-progress-template={t.walkthrough.progress}
+  data-status-template={t.walkthrough.status}
+>
+  <div class="workflow-preview-head">
+    <span>{t.walkthrough.title}</span>
+    <span class="workflow-offline">
+      <i aria-hidden="true"></i> {t.walkthrough.offline}
+    </span>
+  </div>
+  <ol class="workflow-rail" aria-label={t.walkthrough.stagesLabel}>
+    {steps.map((step, index) => (
+      <li aria-current={index === 0 ? "step" : undefined}>
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        {step.stage}
+      </li>
+    ))}
+  </ol>
+  <div class="workflow-readout">
+    <span class="workflow-step-label">{format(t.walkthrough.progress, { n: 1, total })}</span>
+    <strong data-workflow-stage>{first?.stage}</strong>
+    <p data-workflow-copy>{first?.copy}</p>
+  </div>
+  <div class="workflow-controls">
+    <span data-workflow-status role="status" aria-live="polite">
+      {format(t.walkthrough.initialStatus, { n: 1, total })}
+    </span>
+    <button type="button" data-workflow-next>
+      {t.walkthrough.next}
+      <Icon name="arrow" />
+    </button>
+  </div>
+</div>

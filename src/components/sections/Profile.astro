@@ -1,0 +1,29 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const t = getDictionary(Astro.props.lang);
+---
+
+<section class="section profile-section" id="profile" aria-labelledby="profile-title">
+  <div class="section-heading">
+    <p class="section-eyebrow">{t.profile.eyebrow}</p>
+    <h2 id="profile-title">{t.profile.title}</h2>
+  </div>
+  <div class="profile-content">
+    <p class="profile-lead">{t.profile.lead}</p>
+    <p class="profile-copy">{t.profile.copy}</p>
+    <div class="profile-pillars">
+      {t.profile.pillars.map((pillar) => (
+        <article>
+          <h3>{pillar.title}</h3>
+          <p>{pillar.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

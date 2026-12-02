@@ -1,0 +1,31 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import { links } from "../../lib/site";
+import Icon from "../Icon.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { contact } = getDictionary(Astro.props.lang);
+---
+
+<section class="contact-section" id="contact" aria-labelledby="contact-title">
+  <div>
+    <p class="section-eyebrow">{contact.eyebrow}</p>
+    <h2 id="contact-title">{contact.title}</h2>
+    <p>{contact.copy}</p>
+  </div>
+  <div class="contact-links">
+    <a href={links.email} target="_blank" rel="noopener noreferrer" class="contact-link">
+      {contact.email}
+      <Icon name="arrow" />
+    </a>
+    <a href={links.linkedin} target="_blank" rel="noopener noreferrer" class="contact-link">
+      {contact.linkedin}
+      <Icon name="external" />
+    </a>
+  </div>
+  <p class="confidentiality-note">{contact.confidentiality}</p>
+</section>

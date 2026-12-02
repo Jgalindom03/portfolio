@@ -1,0 +1,49 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import type { ProjectView } from "../../lib/content";
+import VoiceScript from "./VoiceScript.astro";
+
+interface Props {
+  lang: Locale;
+  scenarios: NonNullable<ProjectView["scenarios"]>;
+}
+
+const { lang, scenarios } = Astro.props;
+const t = getDictionary(lang);
+const [first] = scenarios;
+---
+
+<div class="voice-demo" id="voice-demo" data-voice-demo>
+  <div class="voice-demo-head">
+    <div>
+      <p class="demo-kicker">{t.voice.noAudio}</p>
+      <h4>{t.voice.heading}</h4>
+      <p>{t.voice.intro}</p>
+    </div>
+    <span class="offline-mark">
+      <span aria-hidden="true"></span>
+      {t.voice.offline}
+    </span>
+  </div>
+  <div class="voice-scenarios" role="group" aria-label={t.voice.heading}>
+    {scenarios.map((scenario, index) => (
+      <button
+        type="button"
+        class:list={["scenario-button", { "is-selected": index === 0 }]}
+        data-voice={scenario.id}
+        aria-pressed={index === 0 ? "true" : "false"}
+      >
+        {scenario.name}
+      </button>
+    ))}
+  </div>
+  <div class="voice-transcript" aria-live="polite" aria-atomic="false">
+    {first && <VoiceScript lang={lang} scenario={first} />}
+  </div>
+  {scenarios.map((scenario) => (
+    <template data-voice-scenario={scenario.id}>
+      <VoiceScript lang={lang} scenario={scenario} />
+    </template>
+  ))}
+</div>

@@ -1,0 +1,45 @@
+- id: microsoft-certified-azure-fundamentals
+  order: 1
+  name: "Microsoft Certified: Azure Fundamentals"
+  issuer: Microsoft
+  icon: azure
+  en:
+    date: Nov 2025
+  es:
+    date: Nov 2025
+- id: introduction-to-langgraph-langchain
+  order: 2
+  name: Introduction to LangGraph + LangChain
+  issuer: LangChain
+  icon: langchain
+  en:
+    date: Feb 2025
+  es:
+    date: Feb 2025
+- id: ai-agents-in-langgraph
+  order: 3
+  name: AI Agents in LangGraph
+  issuer: DeepLearning.AI
+  icon: deeplearning
+  en:
+    date: Jan 2025
+  es:
+    date: Ene 2025
+- id: chatgpt-prompt-engineering-for-developers
+  order: 4
+  name: ChatGPT Prompt Engineering for Developers
+  issuer: DeepLearning.AI
+  icon: deeplearning
+  en:
+    date: Nov 2024
+  es:
+    date: Nov 2024
+- id: java-certificate
+  order: 5
+  name: Java Certificate
+  issuer: SoloLearn
+  icon: sololearn
+  en:
+    date: Sep 2022
+  es:
+    date: Sep 2022

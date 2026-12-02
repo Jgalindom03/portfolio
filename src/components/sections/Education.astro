@@ -1,0 +1,35 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const { education } = getDictionary(Astro.props.lang);
+---
+
+<section class="foundation-section" aria-labelledby="education-title">
+  <div>
+    <p class="section-eyebrow">{education.eyebrow}</p>
+    <h2 id="education-title">{education.title}</h2>
+  </div>
+  <div class="foundation-details">
+    <div>
+      <h3>{education.degree}</h3>
+      <p>{education.university}</p>
+      <time>{education.period}</time>
+    </div>
+    <div class="language-details">
+      <h3>{education.languagesTitle}</h3>
+      <ul>
+        {education.languages.map((language) => (
+          <li>
+            <span>{language.name}</span>
+            <span>{language.level}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

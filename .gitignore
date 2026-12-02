@@ -22,3 +22,10 @@ venv/
 *.tar.gz
 .DS_Store
 Thumbs.db
+
+# Astro / test artifacts
+dist/
+.astro/
+test-results/
+playwright-report/
+blob-report/

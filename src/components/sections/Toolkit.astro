@@ -1,0 +1,33 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import type { getToolkit } from "../../lib/content";
+import TagList from "../TagList.astro";
+
+interface Props {
+  lang: Locale;
+  groups: Awaited<ReturnType<typeof getToolkit>>;
+}
+
+const { lang, groups } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section class="section toolkit-section" id="toolkit" aria-labelledby="toolkit-title">
+  <div class="section-heading">
+    <p class="section-eyebrow">{t.toolkit.eyebrow}</p>
+    <h2 id="toolkit-title">{t.toolkit.title}</h2>
+    <p class="section-intro">{t.toolkit.intro}</p>
+  </div>
+  <div class="toolkit-groups">
+    {groups.map((group) => (
+      <article class="toolkit-group">
+        <span class="toolkit-index" aria-hidden="true" />
+        <div>
+          <h3>{group.title}</h3>
+          <TagList items={group.items} class="tag-list toolkit-tags" />
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

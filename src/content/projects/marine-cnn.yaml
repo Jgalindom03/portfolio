@@ -1,0 +1,45 @@
+order: 8
+category: independent
+artwork: signal
+en:
+  title: Explainable marine fault diagnosis
+  summary: A final-year project using a convolutional neural network to classify machinery conditions from marine equipment signals.
+  problem: Sensor signals are noisy and difficult to interpret manually; a diagnosis should also give clues about what influenced the prediction.
+  approach: Prepared multichannel signals, trained a 1D CNN and used saliency maps to inspect which parts of the input influenced predictions.
+  result: One reported binary experiment reached 98.75% accuracy on 400 test examples and 98.25% with noise level 0.05. These figures describe that experiment only.
+  technologies:
+    - Python
+    - TensorFlow / Keras
+    - NumPy
+    - pandas
+    - scikit-learn
+    - Saliency maps
+  demoNote: The chart below compares the two reported test conditions; it is a static summary, not a live model.
+  walkthrough:
+    - stage: Signal
+      copy: A fixed sensor trace is shown with a noisy test condition.
+    - stage: Classify
+      copy: The 1D CNN maps the signal to one of two classes.
+    - stage: Explain
+      copy: A saliency view highlights the input region used in the analysis.
+es:
+  title: Diagnóstico explicable de fallos marinos
+  summary: Trabajo fin de grado que clasifica condiciones de maquinaria marina mediante una red convolucional y señales de sensores.
+  problem: Las señales de los sensores tienen ruido y son difíciles de interpretar manualmente; el diagnóstico también debe ofrecer pistas sobre la predicción.
+  approach: Preparé señales multicanal, entrené una CNN 1D y apliqué mapas de saliencia para estudiar qué partes de la entrada influyeron en las predicciones.
+  result: Un experimento binario obtuvo 98,75 % de acierto con 400 ejemplos de prueba y 98,25 % con ruido de nivel 0,05. Las cifras corresponden solo a ese experimento.
+  technologies:
+    - Python
+    - TensorFlow / Keras
+    - NumPy
+    - pandas
+    - scikit-learn
+    - Mapas de saliencia
+  demoNote: El gráfico compara los dos escenarios de prueba reportados; es un resumen estático, no un modelo activo.
+  walkthrough:
+    - stage: Señal
+      copy: Se muestra una traza de sensor fija con una condición de ruido.
+    - stage: Clasificar
+      copy: La CNN 1D asigna la señal a una de dos clases.
+    - stage: Explicar
+      copy: Una vista de saliencia resalta la zona analizada de la entrada.

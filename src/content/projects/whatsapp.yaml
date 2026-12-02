@@ -1,0 +1,50 @@
+order: 3
+category: professional
+artwork: chat
+showcase: message-preview
+en:
+  title: WhatsApp support journeys
+  summary: Chat-based assistants that resolve common requests and keep a clear path to a human when needed.
+  problem: Useful automation has to preserve context and make escalation understandable, not trap someone in a bot loop.
+  approach: Connected messaging workflows using an inbox and WhatsApp gateway, with intent handling, information retrieval and explicit handoff paths.
+  result: Repeatable flows for appointment and service queries. Any transcript shown here is synthetic and stored in the page.
+  technologies:
+    - Chatwoot
+    - Evolution Manager
+    - WhatsApp
+    - Workflow automation
+  demoNote: Open the conversation preview to read a fixed example; it does not connect to WhatsApp.
+  walkthrough:
+    - stage: Message
+      copy: A synthetic WhatsApp question enters the support inbox.
+    - stage: Find context
+      copy: The workflow looks up the relevant answer and keeps the conversation context.
+    - stage: Escalate
+      copy: A person can review the draft with the conversation attached.
+  conversation:
+    user: Can I book a service appointment for next week?
+    bot: Sure. I can collect your preferred day and time, then prepare the request for the team to confirm.
+    handoff: Human review · sample conversation
+es:
+  title: Atención a través de WhatsApp
+  summary: Asistentes conversacionales que resuelven solicitudes habituales y mantienen una vía clara para hablar con una persona.
+  problem: La automatización útil debe conservar el contexto y hacer comprensible la escalada, no encerrar a alguien en un bucle de bot.
+  approach: Conecté flujos de mensajería con una bandeja de entrada y una pasarela de WhatsApp, con detección de intención, recuperación de información y caminos explícitos de derivación.
+  result: Flujos reutilizables para citas y consultas de servicio. Las conversaciones de ejemplo son sintéticas y están guardadas en esta página.
+  technologies:
+    - Chatwoot
+    - Evolution Manager
+    - WhatsApp
+    - Automatización
+  demoNote: Abre la conversación para leer un ejemplo fijo; no conecta con WhatsApp.
+  walkthrough:
+    - stage: Mensaje
+      copy: Una consulta sintética de WhatsApp llega a la bandeja de soporte.
+    - stage: Buscar contexto
+      copy: El flujo localiza una respuesta pertinente y conserva el hilo.
+    - stage: Derivar
+      copy: Una persona puede revisar el borrador con la conversación adjunta.
+  conversation:
+    user: ¿Puedo pedir una cita para el taller la semana que viene?
+    bot: Claro. Puedo anotar el día y la hora que prefieras y preparar la solicitud para que el equipo la confirme.
+    handoff: Revisión humana · conversación de ejemplo

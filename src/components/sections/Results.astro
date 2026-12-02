@@ -1,0 +1,46 @@
+---
+import type { Locale } from "../../i18n";
+import { format, getDictionary } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const t = getDictionary(Astro.props.lang);
+const metrics = [
+  { label: t.results.baseline, value: "98.75%" },
+  { label: t.results.noisy, value: "98.25%" },
+];
+const chartLabel = format(t.results.aria, {
+  label: t.results.accuracyLabel,
+  baseline: t.results.baseline,
+  noisy: t.results.noisy,
+});
+---
+
+<section class="results-section" aria-labelledby="results-title">
+  <div class="results-copy">
+    <p class="section-eyebrow">{t.results.eyebrow}</p>
+    <h2 id="results-title">{t.results.title}</h2>
+    <p>{t.results.copy}</p>
+    <p class="result-caveat">{t.results.note}</p>
+  </div>
+  <div class="results-chart" role="img" aria-label={chartLabel}>
+    <div class="chart-heading">
+      <span>{t.results.reported}</span>
+      <span>{t.results.testResults}</span>
+    </div>
+    {metrics.map((metric) => (
+      <div class="metric-row">
+        <div class="metric-label">
+          <span>{metric.label}</span>
+          <strong>{metric.value}</strong>
+        </div>
+        <div class="metric-track">
+          <span style={`--metric-width:${metric.value}`} />
+        </div>
+      </div>
+    ))}
+    <p class="chart-footnote">{t.results.footnote}</p>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+import fontUrl from "../assets/fonts/IBM-Plex-Sans-Regular.woff2?url";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { alternateLocale, defaultLocale, locales, ogLocales, type Locale } from "../i18n";
+import { getDictionary } from "../i18n/ui";
+import { localeHref, withBase } from "../lib/url";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** Locale-independent route ("" for home). Omit for pages without translations. */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, path, noindex = false } = Astro.props;
+const t = getDictionary(lang);
+const absolute = (href: string) => new URL(href, Astro.site).href;
+const canonical = absolute(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2f4f3" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {path !== undefined && (
+      <>
+        {locales.map((locale) => (
+          <link rel="alternate" hreflang={locale} href={absolute(localeHref(locale, path))} />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={absolute(localeHref(defaultLocale, path))}
+        />
+      </>
+    )}
+    <meta property="og:title" content={t.meta.ogTitle} />
+    <meta property="og:description" content={t.meta.ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    <meta property="og:locale:alternate" content={ogLocales[alternateLocale(lang)]} />
+    <title>{title}</title>
+    <link rel="icon" href={withBase("favicon.svg")} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase("sitemap-index.xml")} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      {t.header.skip}
+    </a>
+    <Header lang={lang} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

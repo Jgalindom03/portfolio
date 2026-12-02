@@ -1,0 +1,104 @@
+.contact-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  gap: 2rem 4rem;
+  align-items: end;
+  padding: 6rem var(--layout-gutter) 3rem;
+  color: var(--color-white);
+}
+.contact-section > div:first-child {
+  max-width: 690px;
+  justify-self: end;
+}
+.contact-section .section-eyebrow {
+  color: var(--color-signal);
+}
+.contact-section > div:first-child > p:last-child {
+  max-width: 530px;
+  margin: 1.1rem 0 0;
+  color: #c1d0d1;
+}
+.contact-links {
+  display: grid;
+  align-self: center;
+}
+.contact-link {
+  display: flex;
+  min-height: 3.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  color: var(--color-white);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.contact-link:first-child {
+  border-top: 1px solid var(--color-line-strong);
+}
+.contact-link svg {
+  color: var(--color-signal);
+}
+.contact-link:hover {
+  color: var(--color-signal);
+}
+.confidentiality-note {
+  grid-column: 1 / -1;
+  max-width: var(--layout-content);
+  margin: 2rem auto 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-line-strong);
+  color: #aebfc1;
+  font-size: 0.77rem;
+}
+
+@media (max-width: 760px) {
+  .contact-section {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding-top: 4.7rem;
+  }
+  .contact-section > div:first-child {
+    justify-self: start;
+  }
+  .confidentiality-note {
+    margin-top: 0.5rem;
+  }
+}
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: calc(var(--layout-content) + (2 * var(--layout-gutter)));
+  margin: 0 auto 2rem;
+  border-radius: 2rem;
+  background: linear-gradient(125deg, #1b1a25, #282540);
+}
+.contact-section::after {
+  position: absolute;
+  z-index: -1;
+  right: -3rem;
+  bottom: -12rem;
+  width: 24rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(213, 208, 255, 0.24);
+  border-radius: 43% 57% 58% 42%;
+  background: radial-gradient(
+    circle at 35% 28%,
+    rgba(156, 144, 255, 0.5),
+    rgba(121, 109, 221, 0.09) 54%,
+    transparent 70%
+  );
+  box-shadow:
+    0 0 0 18px rgba(255, 255, 255, 0.025),
+    0 0 0 44px rgba(255, 255, 255, 0.02);
+  transform: rotate(25deg);
+  content: "";
+}
+@media (max-width: 760px) {
+  .contact-section {
+    margin-right: var(--layout-gutter);
+    margin-left: var(--layout-gutter);
+    border-radius: 1.5rem;
+  }
+}

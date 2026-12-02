@@ -1,0 +1,33 @@
+- id: accenture
+  order: 1
+  company: Accenture
+  en:
+    period: Jan 2026 — Present
+    role: AI Engineer · GenAI Solutions & Technical Delivery
+    body: Coordinating enterprise GenAI work across client, business, architecture, security, DevOps and engineering teams. Turning requirements into technical components, managing dependencies and keeping delivery risks and milestones visible.
+  es:
+    period: Ene 2026 — Actualidad
+    role: AI Engineer · Soluciones GenAI y entrega técnica
+    body: Coordino trabajo GenAI empresarial entre equipos de cliente, negocio, arquitectura, seguridad, DevOps e ingeniería. Traduzco requisitos en componentes técnicos, gestiono dependencias y mantengo visibles los riesgos y los hitos.
+- id: deloitte
+  order: 2
+  company: Deloitte
+  en:
+    period: Sep 2025 — Jan 2026
+    role: AI & Cloud Engineer · GenAI & AWS
+    body: Designed AWS-based LLM and RAG solutions, secure cloud architecture and retrieval flows; connected models with backend services and enterprise sources while contributing to production readiness.
+  es:
+    period: Sep 2025 — Ene 2026
+    role: AI & Cloud Engineer · GenAI y AWS
+    body: Diseñé soluciones LLM y RAG sobre AWS, arquitecturas cloud seguras y flujos de recuperación; conecté modelos con servicios backend y fuentes empresariales, contribuyendo a preparar su paso a producción.
+- id: logixs
+  order: 3
+  company: Logixs
+  en:
+    period: Sep 2024 — Sep 2025
+    role: Artificial Intelligence Developer · GenAI, Agents & Cloud
+    body: Built end-to-end LLM and multi-agent solutions. Served as technical lead for an Amazon Bedrock system and developed RAG-based incident management and specialized LangChain/LangGraph workflows.
+  es:
+    period: Sep 2024 — Sep 2025
+    role: Desarrollador de IA · GenAI, agentes y cloud
+    body: Construí soluciones end to end con LLM y sistemas multiagente. Lideré técnicamente una solución sobre Amazon Bedrock y desarrollé gestión de incidencias con RAG y flujos especializados con LangChain/LangGraph.

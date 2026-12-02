@@ -1,0 +1,63 @@
+.proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 1rem;
+  width: min(calc(100% - 2 * var(--layout-gutter)), 950px);
+  margin: 1.7rem auto 1rem;
+  padding: 1.05rem 1.35rem;
+  border: 1px solid rgba(105, 95, 208, 0.13);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 20px 70px rgba(37, 32, 92, 0.06);
+}
+.proof-strip > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.7rem;
+}
+.proof-strip strong {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.proof-strip span {
+  max-width: 7rem;
+  color: var(--color-muted);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+.proof-strip > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.proof-strip svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (max-width: 760px) {
+  .proof-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0.9rem;
+  }
+  .proof-strip > a {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .proof-strip strong {
+    font-size: 1.8rem;
+  }
+  .proof-strip span {
+    font-size: 0.65rem;
+  }
+}

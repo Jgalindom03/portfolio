@@ -1,60 +1,92 @@
-# Javier Galindo | Portfolio
+# Javier Galindo · Portfolio
 
-Portfolio profesional con experiencia, proyectos, certificaciones y diez demostraciones interactivas.
+Portfolio profesional de Javier Galindo, ingeniero de IA: experiencia, proyectos, certificaciones y diez demos interactivas que reproducen los flujos de cada proyecto **en local, sin llamar a ningún modelo ni API** (sin coste de tokens).
 
-## Ejecutar localmente
+Sitio publicado: <https://jgalindom03.github.io/portfolio/> · Inglés en `/`, español en `/es/`.
 
-No requiere compilacion, dependencias de npm ni claves API. Desde esta carpeta:
+## Stack
+
+- [Astro 7](https://astro.build) (sitio estático) + TypeScript estricto
+- Colecciones de contenido validadas con Zod (YAML)
+- Demos en TypeScript cargadas bajo demanda (`import()` al abrirlas)
+- Vitest (lógica de demos y librerías) · Playwright (e2e, red y accesibilidad básica)
+- ESLint (incl. reglas a11y para `.astro`) · Prettier
+- GitHub Actions → GitHub Pages
+
+## Requisitos y comandos
+
+Node.js ≥ 22.23.4 (ver `.nvmrc`).
 
 ```sh
-python -m http.server 8000
+npm ci             # instala dependencias
+npm run dev        # servidor de desarrollo → http://localhost:4321/portfolio/
+npm run build      # genera dist/
+npm run preview    # sirve dist/
+npm run verify     # formato + lint + tipos + tests + build + e2e (lo mismo que CI)
 ```
 
-Abre http://localhost:8000. Se recomienda servirlo por HTTP para que funcionen los lectores locales de PDF.
+Por separado: `npm run lint`, `npm run check`, `npm test`, `npm run test:e2e` (necesita `npm run build` antes y `npx playwright install chromium` la primera vez), `npm run format`.
 
 ## Estructura
 
-- `index.html`, `app.js`, `content.js`: pagina principal y contenido.
-- `poc-*.js`, `poc*.css`: interfaces y simulaciones locales.
-- `assets/`: fuentes, iconos y licencias.
-- `demos/tickets/`: solamente la demo publica de soporte.
-- `demos/research/`: figuras y resultados seleccionados que utiliza la demo publica.
-- `vendor/`: lectores de PDF/DOCX y sus licencias.
-- `tests/`: pruebas de comportamiento de las simulaciones.
+```
+src/
+  content/projects/<id>.yaml   un fichero por proyecto (inglés y español)
+  content/*.yaml               experiencia, badges, cursos y tecnologías
+  content.config.ts            esquemas de las colecciones
+  i18n/                        locales y diccionario de textos de interfaz (EN/ES)
+  lib/                         utilidades: URLs con base, carga y orden de contenido
+  layouts/, components/, views/, pages/
+  scripts/                     comportamiento en cliente (filtros, recorridos, lanzador de demos)
+  demos/core/                  shell del diálogo, helpers de UI, lectura local de PDF/DOCX, registro
+  demos/<id>/index.ts          una demo por proyecto (se detecta automáticamente)
+  styles/                      tokens, base, layout, componentes y un fichero por sección
+tests/e2e/                     pruebas de navegador
+public/licenses/               licencias de fuentes y librerías redistribuidas
+```
 
-Las carpetas `demos/` contienen recursos necesarios para la web, no los repositorios originales de los proyectos.
+## Añadir un proyecto
+
+1. Crea `src/content/projects/<id>.yaml` (copia uno existente). Campos principales:
+
+   ```yaml
+   order: 11 # posición en la rejilla (única)
+   category: professional # o independent
+   artwork: generic # miniatura genérica; requiere `preview`
+   en:
+     title: …
+     summary: …
+     problem: …
+     approach: …
+     result: …
+     technologies: [Python, RAG]
+     demoNote: …
+     preview: [Título de la ventana, Paso A → Paso B, Nota al pie]
+     walkthrough: # opcional: recorrido paso a paso
+       - stage: …
+         copy: …
+   es:
+     # los mismos campos, en español
+   ```
+
+2. `npm run build` valida el fichero: si falta un campo en algún idioma, el build falla indicando cuál.
+
+## Añadir una demo interactiva
+
+1. Crea `src/demos/<id>/index.ts` (mismo `id` que el proyecto) exportando por defecto un `DemoFactory` (`src/demos/core/types.ts`). El botón «Try demo» aparece solo.
+2. Usa los helpers de `ui` para el marcado y `t(en, es)` para los textos; las operaciones externas se simulan con datos ficticios del propio módulo.
+3. Añade `src/demos/<id>/index.test.ts` con el comportamiento clave.
+
+Las demos no deben hacer peticiones de red: los e2e fallan si una demo contacta con cualquier host distinto del propio sitio (salvo las imágenes de Credly).
+
+## Despliegue
+
+Cada push a `main` ejecuta `.github/workflows/deploy.yml`: verifica todo y publica `dist/` en GitHub Pages. En el repositorio: **Settings → Pages → Source: GitHub Actions**.
 
 ## Privacidad y simulaciones
 
-Se ha preparado como proyecto independiente con historial Git nuevo. No contiene las carpetas originales, configuraciones de servicios, CV en PDF, documentos privados, credenciales, archivos de entrenamiento ni el historial del proyecto de trabajo.
-
-Los ejemplos comerciales y de soporte son ficticios. Los informes marinos son resultados seleccionados y publicados. Los proyectos reconstruidos desde el CV se identifican en la interfaz. Las demos no llaman a modelos de IA ni consumen tokens. Los archivos que se cargan en ellas se procesan en el navegador. Los badges enlazan a las credenciales publicas de Credly.
-
-## Pruebas
-
-Con Node.js instalado:
-
-```sh
-npm test
-```
-
-No es necesario ejecutar npm install.
-
-## Subir a GitHub
-
-Cuenta prevista: `Jgalindom03`. Autor de los commits: `Jgalindom03 <jgalindom2003@gmail.com>`.
-
-Crea un repositorio vacio llamado `portfolio`, sin README inicial, y ejecuta:
-
-```sh
-git remote add origin https://github.com/Jgalindom03/portfolio.git
-git push -u origin main
-```
-
-## GitHub Pages (opcional)
-
-Si el repositorio es publico: Settings > Pages > Deploy from a branch > main > / (root). El sitio no necesita configuracion de build.
+El repositorio no contiene las carpetas originales de los proyectos, configuraciones de servicios, CV en PDF, documentos privados, credenciales ni datos de entrenamiento. Los ejemplos comerciales y de soporte son ficticios; los informes del TFG son resultados seleccionados y publicados; las reconstrucciones a partir del CV se identifican en la interfaz. Los archivos que se cargan en las demos se procesan en el navegador.
 
 ## Licencias
 
-Las licencias de fuentes, marcas y bibliotecas se incluyen junto a sus archivos. Consulta `assets/ASSET-NOTICES.md` y `vendor/VERSIONS.json`.
+Fuentes IBM Plex (OFL 1.1), PDF.js (Apache-2.0) y Mammoth (BSD-2-Clause): textos en `public/licenses/`, que se publican con el sitio. Marcas de emisores: `public/issuers/`.

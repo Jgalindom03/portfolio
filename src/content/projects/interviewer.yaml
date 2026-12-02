@@ -1,0 +1,41 @@
+order: 6
+category: independent
+artwork: interview
+en:
+  title: AI interview practice
+  summary: A prototype that turns a CV and a target role into structured interview practice and feedback.
+  problem: Candidates need practice that reflects their experience rather than a generic list of questions.
+  approach: The prototype extracts CV context, guides an interview, evaluates responses and offers a summary and next steps.
+  result: A functional Streamlit prototype with language selection and interview, history and preparation flows. Its public portfolio example is scripted.
+  technologies:
+    - Python
+    - Streamlit
+    - Mistral Agents
+    - PDF processing
+  demoNote: A fixed sample shows how an interview turn is structured. No uploaded CV is read and no model is called.
+  walkthrough:
+    - stage: Context
+      copy: A fixed interview profile stands in for candidate experience.
+    - stage: Question
+      copy: The practice flow chooses a focused question for that context.
+    - stage: Coach
+      copy: A sample response is followed by a reflection prompt and next step.
+es:
+  title: Práctica de entrevistas con IA
+  summary: Un prototipo que transforma un CV y un puesto objetivo en práctica guiada de entrevistas y feedback.
+  problem: Quien busca trabajo necesita practicar con preguntas ligadas a su experiencia, no con una lista genérica.
+  approach: El prototipo extrae contexto del CV, guía una entrevista, evalúa respuestas y propone un resumen y siguientes pasos.
+  result: Prototipo funcional en Streamlit con selección de idioma, entrevista, historial y preparación. El ejemplo público de este portfolio está guionizado.
+  technologies:
+    - Python
+    - Streamlit
+    - Mistral Agents
+    - Procesamiento de PDF
+  demoNote: Una muestra fija explica un turno de entrevista. No se procesa ningún CV ni se llama a un modelo.
+  walkthrough:
+    - stage: Contexto
+      copy: Un perfil de entrevista fijo representa la experiencia de quien practica.
+    - stage: Pregunta
+      copy: El flujo plantea una pregunta concreta para ese contexto.
+    - stage: Orientar
+      copy: Una respuesta de muestra da paso a una reflexión y al siguiente paso.

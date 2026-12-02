@@ -1,0 +1,27 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+  scenario: { name: string; turns: { role: "assistant" | "caller"; text: string }[] };
+}
+
+const { lang, scenario } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<div class="transcript-topline">
+  <span>{scenario.name}</span>
+  <span class="script-badge">{t.voice.noAudio}</span>
+</div>
+<ol>
+  {scenario.turns.map((turn) => (
+    <li class={`transcript-turn ${turn.role === "assistant" ? "turn-assistant" : "turn-caller"}`}>
+      <span class="turn-role">
+        {turn.role === "assistant" ? t.voice.assistant : t.voice.caller}
+      </span>
+      <p>{turn.text}</p>
+    </li>
+  ))}
+</ol>

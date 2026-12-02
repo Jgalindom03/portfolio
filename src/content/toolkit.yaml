@@ -1,0 +1,128 @@
+- id: genai-agents
+  order: 1
+  en:
+    title: GenAI & agents
+    items:
+      - LLMs
+      - RAG
+      - Agentic AI
+      - Prompt engineering
+      - Guardrails
+      - LLM evaluation
+      - LangChain
+      - LangGraph
+      - Amazon Bedrock
+      - Azure AI Foundry
+      - Azure AI Search
+      - Multimodal models
+      - Fine-tuning
+  es:
+    title: IA generativa y agentes
+    items:
+      - LLM
+      - RAG
+      - IA agéntica
+      - Prompt engineering
+      - Guardrails
+      - Evaluación de LLM
+      - LangChain
+      - LangGraph
+      - Amazon Bedrock
+      - Azure AI Foundry
+      - Azure AI Search
+      - Modelos multimodales
+      - Fine-tuning
+- id: cloud-architecture
+  order: 2
+  en:
+    title: Cloud & architecture
+    items:
+      - AWS
+      - Microsoft Azure
+      - Google Cloud
+      - Lambda
+      - EC2
+      - S3
+      - RDS
+      - VPC
+      - IAM
+      - Microsoft Entra ID
+      - Network security
+      - APIs
+  es:
+    title: Cloud y arquitectura
+    items:
+      - AWS
+      - Microsoft Azure
+      - Google Cloud
+      - Lambda
+      - EC2
+      - S3
+      - RDS
+      - VPC
+      - IAM
+      - Microsoft Entra ID
+      - Seguridad de red
+      - APIs
+- id: data-development
+  order: 3
+  en:
+    title: Data & development
+    items:
+      - Python
+      - SQL
+      - PostgreSQL
+      - MongoDB
+      - TensorFlow / Keras
+      - FAISS
+  es:
+    title: Datos y desarrollo
+    items:
+      - Python
+      - SQL
+      - PostgreSQL
+      - MongoDB
+      - TensorFlow / Keras
+      - FAISS
+- id: voice-messaging
+  order: 4
+  en:
+    title: Voice & messaging
+    items:
+      - n8n
+      - Vapi
+      - ElevenLabs
+      - Chatwoot
+      - Evolution Manager
+      - WhatsApp
+  es:
+    title: Voz y mensajería
+    items:
+      - n8n
+      - Vapi
+      - ElevenLabs
+      - Chatwoot
+      - Evolution Manager
+      - WhatsApp
+- id: technical-delivery
+  order: 5
+  en:
+    title: Technical delivery
+    items:
+      - Solution design
+      - Requirements analysis
+      - Troubleshooting
+      - Stakeholder management
+      - ServiceNow
+      - Jira
+      - Project coordination
+  es:
+    title: Entrega técnica
+    items:
+      - Diseño de soluciones
+      - Análisis de requisitos
+      - Resolución de incidencias
+      - Gestión de stakeholders
+      - ServiceNow
+      - Jira
+      - Coordinación de proyectos

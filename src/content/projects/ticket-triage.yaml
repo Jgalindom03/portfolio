@@ -1,0 +1,43 @@
+order: 5
+category: professional
+artwork: ticket
+en:
+  title: Ticket triage with agent collaboration
+  summary: A proof of concept combining case retrieval, documentation search and an API-check step to prepare support replies.
+  problem: Support teams need relevant past resolutions and documentation, while unverified answers should stay reviewable.
+  approach: A DB agent checks prior cases, a RAG agent searches guidance and a simulated API agent supplies service context. A person edits and validates the draft.
+  result: A local demo of a reviewable three-agent workflow. Data, integrations and timings are synthetic; this should not be read as a production integration.
+  technologies:
+    - Python
+    - Streamlit
+    - PostgreSQL
+    - FAISS
+    - RAG
+  demoNote: The prepared case below is entirely fictional and runs in this page.
+  walkthrough:
+    - stage: Ticket
+      copy: A fictional support request is captured with its key symptoms.
+    - stage: Retrieve
+      copy: Case history and guidance are gathered by separate specialist agents.
+    - stage: Review
+      copy: A grounded draft goes to a person for editing and validation.
+es:
+  title: Triaje de incidencias con agentes
+  summary: Una prueba de concepto que combina la búsqueda de casos, la consulta documental y una comprobación API para preparar respuestas de soporte.
+  problem: Los equipos necesitan resoluciones anteriores y documentación pertinente, y deben poder revisar las respuestas no verificadas.
+  approach: Un agente DB busca casos anteriores, uno RAG consulta la guía y un agente API simulado aporta contexto del servicio. Una persona edita y valida el borrador.
+  result: Demo local de un flujo de tres agentes revisable. Los datos, integraciones y tiempos son sintéticos; no es una integración productiva.
+  technologies:
+    - Python
+    - Streamlit
+    - PostgreSQL
+    - FAISS
+    - RAG
+  demoNote: El caso preparado es totalmente ficticio y funciona en esta página.
+  walkthrough:
+    - stage: Incidencia
+      copy: Se recoge una solicitud ficticia con los síntomas principales.
+    - stage: Recuperar
+      copy: Agentes distintos consultan casos anteriores y documentación.
+    - stage: Revisar
+      copy: Un borrador fundamentado pasa a una persona para editarlo y validarlo.

@@ -1,0 +1,43 @@
+order: 7
+category: professional
+artwork: knowledge
+en:
+  title: Institutional knowledge assistant
+  summary: A document-grounded assistant that answers common policy questions from an institution’s own reference material.
+  problem: Long handbooks make simple operational questions difficult to answer consistently.
+  approach: Ingests documents, splits them into searchable sections, retrieves relevant passages and drafts a response from that context.
+  result: A FastAPI prototype for document-backed FAQs. The institution, source documents and every example in this portfolio are anonymized or synthetic.
+  technologies:
+    - Python
+    - FastAPI
+    - RAG
+    - Document ingestion
+    - Vector search
+  demoNote: A sample question and answer are fixed in the page; the assistant does not query a model or source system.
+  walkthrough:
+    - stage: Question
+      copy: A synthetic operational question is entered.
+    - stage: Search
+      copy: Relevant passages are retrieved from an anonymized guide.
+    - stage: Answer
+      copy: A short response is paired with the context that supports it.
+es:
+  title: Asistente de conocimiento institucional
+  summary: Un asistente apoyado en documentos que responde preguntas habituales sobre las normas de una institución.
+  problem: Los manuales extensos dificultan responder de forma coherente a dudas operativas sencillas.
+  approach: Ingiere documentos, los divide en secciones buscables, recupera fragmentos relevantes y redacta una respuesta a partir de ese contexto.
+  result: Prototipo FastAPI para preguntas frecuentes con documentos. La institución, sus fuentes y los ejemplos de este portfolio son anónimos o sintéticos.
+  technologies:
+    - Python
+    - FastAPI
+    - RAG
+    - Ingesta documental
+    - Búsqueda vectorial
+  demoNote: La pregunta y la respuesta de muestra están guardadas en la página; no se consulta ningún modelo ni sistema de origen.
+  walkthrough:
+    - stage: Pregunta
+      copy: Se introduce una consulta operativa sintética.
+    - stage: Buscar
+      copy: Se recuperan fragmentos pertinentes de una guía anonimizada.
+    - stage: Responder
+      copy: La respuesta breve se acompaña del contexto que la sustenta.

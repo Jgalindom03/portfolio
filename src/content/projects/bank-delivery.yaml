@@ -1,0 +1,39 @@
+order: 9
+category: professional
+artwork: generic
+en:
+  title: End-to-end GenAI delivery in banking
+  summary: Coordinate dependencies, diagnose blockers and check readiness across cloud, identity, security and engineering.
+  problem: A GenAI delivery depends on approvals, connectivity, identity, integrations and validated responses.
+  approach: Coordinate responsible teams, follow technical dependencies, investigate issues and evaluate release readiness.
+  result: A reconstructed delivery workspace based on the CV. Teams, issues and delivery states in the demo are fictional.
+  technologies:
+    - Azure
+    - AWS
+    - Entra ID
+    - Network security
+    - Functional evaluation
+    - Technical delivery
+  demoNote: CV-based reconstruction; no client system or implementation code is exposed.
+  preview:
+    - Delivery readiness
+    - Cloud → Identity → Evaluation
+    - Dependencies and release gates
+es:
+  title: Entrega end to end de GenAI en banca
+  summary: Coordina dependencias, diagnostica bloqueos y comprueba la preparación entre cloud, identidad, seguridad e ingeniería.
+  problem: Una entrega de GenAI depende de aprobaciones, conectividad, identidad, integraciones y respuestas validadas.
+  approach: Coordinar equipos responsables, seguir dependencias técnicas, investigar incidencias y evaluar la preparación para desplegar.
+  result: Panel reconstruido a partir del CV. Los equipos, incidencias y estados de la demo son ficticios.
+  technologies:
+    - Azure
+    - AWS
+    - Entra ID
+    - Seguridad de red
+    - Evaluación funcional
+    - Entrega técnica
+  demoNote: Reconstrucción del CV; no se expone ningún sistema de cliente ni su código.
+  preview:
+    - Preparación de entrega
+    - Cloud → Identidad → Evaluación
+    - Dependencias y controles de despliegue

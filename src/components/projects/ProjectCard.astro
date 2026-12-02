@@ -1,0 +1,82 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import type { ProjectView } from "../../lib/content";
+import Icon from "../Icon.astro";
+import TagList from "../TagList.astro";
+import AgentMap from "./AgentMap.astro";
+import MessagePreview from "./MessagePreview.astro";
+import ProjectArtwork from "./ProjectArtwork.astro";
+import VoiceTranscript from "./VoiceTranscript.astro";
+import WorkflowPreview from "./WorkflowPreview.astro";
+
+interface Props {
+  lang: Locale;
+  project: ProjectView;
+}
+
+const { lang, project } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<article class={`project-card project-card-${project.id}`} data-category={project.category}>
+  <ProjectArtwork lang={lang} project={project} />
+  <div class="project-content">
+    <div class="project-card-heading">
+      <span class="project-category">{t.work.types[project.category]}</span>
+      {project.hasDemo && (
+        <button
+          type="button"
+          class="poc-launch"
+          data-open-poc={project.id}
+          data-title={project.title}
+        >
+          {t.work.tryDemo}
+        </button>
+      )}
+    </div>
+    <h3>{project.title}</h3>
+    <p class="project-summary">{project.summary}</p>
+    <TagList items={project.technologies} class="tag-list project-tech-preview" />
+    <details class="case-details">
+      <summary>
+        <span>{t.work.caseSummary}</span>
+        <Icon name="arrow" class="summary-arrow" />
+      </summary>
+      <div class="case-body">
+        <dl>
+          <div>
+            <dt>{t.work.challenge}</dt>
+            <dd>{project.problem}</dd>
+          </div>
+          <div>
+            <dt>{t.work.approach}</dt>
+            <dd>{project.approach}</dd>
+          </div>
+          <div>
+            <dt>{t.work.outcome}</dt>
+            <dd>{project.result}</dd>
+          </div>
+        </dl>
+        <p class="technology-label">{t.work.technology}</p>
+        <TagList items={project.technologies} class="tag-list case-tags" />
+        <p class="demo-caption">
+          <span class="demo-icon" aria-hidden="true">
+            ◌
+          </span>
+          {project.demoNote}
+        </p>
+        {project.showcase === "agent-map" && <AgentMap lang={lang} />}
+        {project.showcase === "voice-transcript" && project.scenarios && (
+          <VoiceTranscript lang={lang} scenarios={project.scenarios} />
+        )}
+        {project.showcase === "message-preview" && project.conversation && (
+          <MessagePreview lang={lang} conversation={project.conversation} />
+        )}
+        {project.walkthrough && (
+          <WorkflowPreview lang={lang} id={project.id} steps={project.walkthrough} />
+        )}
+      </div>
+    </details>
+  </div>
+</article>

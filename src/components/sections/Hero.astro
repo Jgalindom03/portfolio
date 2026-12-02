@@ -1,0 +1,84 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import Icon from "../Icon.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const t = getDictionary(Astro.props.lang);
+---
+
+<section class="hero-section" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="hero-eyebrow">
+      <span class="availability-dot" aria-hidden="true"></span>
+      {t.hero.eyebrow}
+    </p>
+    <h1 id="hero-title">{t.hero.title}</h1>
+    <p class="hero-intro">{t.hero.intro}</p>
+    <p class="current-focus">
+      <span class="focus-rule" aria-hidden="true"></span>
+      {t.hero.current}
+    </p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#work">
+        {t.hero.primary}
+        <Icon name="arrow" />
+      </a>
+      <a class="text-link" href="#contact">
+        {t.hero.secondary}
+        <Icon name="external" />
+      </a>
+    </div>
+    <p class="hero-note">{t.hero.note}</p>
+  </div>
+  <div class="hero-visual">
+    <div class="trace-panel">
+      <div class="trace-topline">
+        <span class="trace-led" aria-hidden="true"></span>
+        <span>{t.trace.label}</span>
+        <span class="trace-path">{t.trace.path}</span>
+      </div>
+      <svg
+        class="trace-graphic"
+        viewBox="0 0 620 248"
+        role="img"
+        aria-labelledby="trace-title trace-desc"
+      >
+        <title id="trace-title">{t.trace.label}</title>
+        <desc id="trace-desc">{t.trace.steps.map((step) => step.title).join(" → ")}</desc>
+        <path class="trace-line trace-line-back" d="M32 170h133l46-92h120l58 104h199"></path>
+        <path class="trace-line trace-line-main" d="M32 170h133l46-92h120l58 104h199"></path>
+        <path
+          class="trace-line trace-line-vertical"
+          d="M165 170v40m46-132V36m120 42V36m58 106v68"
+        ></path>
+        <circle class="trace-node" cx="32" cy="170" r="7"></circle>
+        <circle class="trace-node" cx="165" cy="170" r="7"></circle>
+        <circle class="trace-node trace-node-active" cx="211" cy="78" r="9"></circle>
+        <circle class="trace-node" cx="331" cy="78" r="7"></circle>
+        <circle class="trace-node" cx="389" cy="182" r="7"></circle>
+        <circle class="trace-node" cx="589" cy="182" r="7"></circle>
+        <path class="trace-tick" d="M32 170h31m102 0h34m12-92h48m72 0h32m61 104h44m65 0h88"></path>
+      </svg>
+      <ol class="trace-steps">
+        {t.trace.steps.map((step, index) => (
+          <li class={index === 1 ? "is-current" : ""}>
+            <span class="trace-number">{step.number}</span>
+            <span class="trace-name">{step.title}</span>
+            <span class="trace-note">{step.note}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <div class="hero-footline">
+    <span>{t.hero.footlineCounter}</span>
+    <span>{t.hero.footline}</span>
+    <a href="#profile" aria-label={t.hero.continueLabel}>
+      ↓
+    </a>
+  </div>
+</section>

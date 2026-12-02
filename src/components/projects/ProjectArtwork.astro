@@ -1,0 +1,164 @@
+---
+import type { Locale } from "../../i18n";
+import { format, getDictionary } from "../../i18n/ui";
+import type { ProjectView } from "../../lib/content";
+
+interface Props {
+  lang: Locale;
+  project: ProjectView;
+}
+
+const { lang, project } = Astro.props;
+const t = getDictionary(lang);
+const { artwork } = project;
+const preview = project.preview ?? ["", "", ""];
+const isGeneric = artwork === "generic";
+const label = isGeneric
+  ? preview.join(". ")
+  : format(t.artwork.accessible, { title: project.title });
+const title = isGeneric ? preview[0] : t.artwork.labels[artwork];
+const demoLabel = isGeneric ? t.artwork.genericDemo : t.artwork.demo;
+const views = t.artwork.views;
+---
+
+<div class={`project-art project-art-${project.id}`} role="img" aria-label={label}>
+  <div class="mini-window">
+    <div class="mini-windowbar">
+      <span class="mini-window-dots" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+      <span class="mini-window-title">{title}</span>
+      <span class="mini-local-label">{demoLabel}</span>
+    </div>
+    <div class="mini-ui-body">
+      {isGeneric && (
+        <>
+          <div class="mini-request">
+            <span>{t.artwork.genericWorkflow}</span>
+            <strong>{preview[1]}</strong>
+          </div>
+          <div class="mini-footnote">{preview[2]}</div>
+        </>
+      )}
+      {artwork === "router" && (
+        <>
+          <div class="mini-request">
+            <span>{views.router.kicker}</span>
+            <strong>{views.router.request}</strong>
+          </div>
+          <div class="mini-route">
+            <b>{views.router.orchestrator}</b>
+            <i>→</i>
+            <b class="mini-highlight">{views.router.specialist}</b>
+            <i>→</i>
+            <b>{views.router.evidence}</b>
+          </div>
+          <div class="mini-footnote">{views.router.footnote}</div>
+        </>
+      )}
+      {artwork === "voice" && (
+        <>
+          <div class="mini-voice-heading">
+            <span class="mini-avatar">V</span>
+            <span>
+              <b>{views.voice.title}</b>
+              <small>{views.voice.subtitle}</small>
+            </span>
+            <i class="mini-status-dot" />
+          </div>
+          <div class="mini-wave" aria-hidden="true">
+            {Array.from({ length: 17 }, () => (
+              <i />
+            ))}
+          </div>
+          <div class="mini-confirmation">
+            <b>{views.voice.slot}</b>
+            <span>{views.voice.status}</span>
+          </div>
+        </>
+      )}
+      {artwork === "chat" && (
+        <>
+          <div class="mini-chat-row mini-chat-left">
+            <span>{views.chat.incoming}</span>
+          </div>
+          <div class="mini-chat-row mini-chat-right">
+            <span>{views.chat.reply}</span>
+          </div>
+          <div class="mini-chat-footer">
+            <i />
+            {views.chat.footer}
+          </div>
+        </>
+      )}
+      {artwork === "ticket" && (
+        <>
+          <div class="mini-ticket-head">
+            <span class="mini-ticket-icon">#</span>
+            <span>
+              <small>{views.ticket.kicker}</small>
+              <b>{views.ticket.title}</b>
+            </span>
+            <span class="mini-priority">{views.ticket.priority}</span>
+          </div>
+          <div class="mini-evidence">
+            <span>{views.ticket.history}</span>
+            <i />
+            <span>{views.ticket.guide}</span>
+            <i />
+          </div>
+          <div class="mini-footnote">{views.ticket.footnote}</div>
+        </>
+      )}
+      {artwork === "interview" && (
+        <>
+          <div class="mini-interview-top">
+            <span class="mini-progress">{views.interview.progress}</span>
+            <span class="mini-timer">02:14</span>
+          </div>
+          <strong class="mini-question">{views.interview.question}</strong>
+          <div class="mini-answer">{views.interview.answer}</div>
+          <div class="mini-feedback">
+            <span>{views.interview.practice}</span>
+            <i />
+            <span>{views.interview.feedback}</span>
+            <i />
+            <span>{views.interview.next}</span>
+          </div>
+        </>
+      )}
+      {artwork === "knowledge" && (
+        <>
+          <div class="mini-search">
+            <i>⌕</i>
+            <span>{views.knowledge.search}</span>
+            <b>↵</b>
+          </div>
+          <div class="mini-answer-card">
+            <span class="mini-ticket-label">{views.knowledge.kicker}</span>
+            <b>{views.knowledge.answer}</b>
+            <small>{views.knowledge.source}</small>
+          </div>
+        </>
+      )}
+      {artwork === "signal" && (
+        <>
+          <div class="mini-signal-head">
+            <span>{views.signal.kicker}</span>
+            <span>1D CNN</span>
+          </div>
+          <svg class="mini-signal-chart" viewBox="0 0 280 54" aria-hidden="true">
+            <path d="M0 29 C12 28 14 14 28 18 S45 44 59 32 75 12 89 22 103 40 118 29 136 14 150 24 166 43 179 30 198 12 212 24 230 38 243 26 263 14 280 25" />
+            <path class="mini-saliency" d="M165 8v39m16-39v39m16-39v39" />
+          </svg>
+          <div class="mini-diagnosis">
+            <b>{views.signal.pattern}</b>
+            <span>{views.signal.window}</span>
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+</div>

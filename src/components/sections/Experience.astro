@@ -1,0 +1,56 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import type { getExperience } from "../../lib/content";
+
+interface Props {
+  lang: Locale;
+  items: Awaited<ReturnType<typeof getExperience>>;
+}
+
+const { lang, items } = Astro.props;
+const t = getDictionary(lang);
+const { bank } = t.experience;
+---
+
+<section class="section experience-section" id="experience" aria-labelledby="experience-title">
+  <div class="section-heading">
+    <p class="section-eyebrow">{t.experience.eyebrow}</p>
+    <h2 id="experience-title">{t.experience.title}</h2>
+    <p class="section-intro">{t.experience.intro}</p>
+  </div>
+  <article class="bank-feature">
+    <div class="bank-copy">
+      <p class="feature-label">
+        <span class="feature-pulse" aria-hidden="true"></span>
+        {bank.label}
+      </p>
+      <h3>{bank.title}</h3>
+      <p>{bank.copy}</p>
+    </div>
+    <div class="bank-result">
+      <span class="result-mark" aria-hidden="true">
+        ↗
+      </span>
+      <p class="result-label">{bank.outcomeLabel}</p>
+      <p>{bank.outcome}</p>
+    </div>
+  </article>
+  <ol class="experience-list">
+    {items.map((item, index) => (
+      <li class="experience-item">
+        <div class="experience-date">{item.period}</div>
+        <div class="experience-marker" aria-hidden="true">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+        </div>
+        <div class="experience-body">
+          <div class="experience-title-row">
+            <h3>{item.company}</h3>
+            <p>{item.role}</p>
+          </div>
+          <p class="experience-description">{item.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

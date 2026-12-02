@@ -1,0 +1,44 @@
+order: 1
+category: professional
+artwork: router
+showcase: agent-map
+en:
+  title: Five-agent system for ambiguous requests
+  summary: A specialized agent team that routes and resolves highly similar user questions with the right context.
+  problem: Closely related questions can require different answers. A single retrieval path can miss that distinction or return too much context.
+  approach: Designed a five-agent workflow with retrieval and context selection, prompt logic, evaluation scenarios and response-quality checks.
+  result: Five specialized agents coordinate to disambiguate similar queries; evaluation covers accuracy, behavior and answer quality. Client and source content are anonymized.
+  technologies:
+    - Azure AI
+    - Azure AI Search
+    - RAG
+    - Agent orchestration
+    - Evaluation
+  demoNote: A fixed, synthetic walkthrough shows routing and evidence selection. No model is called.
+  walkthrough:
+    - stage: Request
+      copy: A synthetic question resembles another request but needs different context.
+    - stage: Route
+      copy: An orchestrator selects a specialist and retrieves relevant evidence.
+    - stage: Check
+      copy: The draft is compared with its evidence before it is shown.
+es:
+  title: Sistema de cinco agentes para consultas ambiguas
+  summary: Un equipo de agentes especializados que enruta y resuelve consultas de usuario muy parecidas con el contexto adecuado.
+  problem: Preguntas similares pueden necesitar respuestas distintas. Una única ruta de recuperación puede no distinguirlas o devolver demasiado contexto.
+  approach: Diseñé un flujo de cinco agentes con recuperación y selección de contexto, lógica de prompts, escenarios de evaluación y comprobaciones de calidad.
+  result: Cinco agentes especializados coordinan la desambiguación; la evaluación cubre precisión, comportamiento y calidad de respuesta. El cliente y las fuentes son anónimos.
+  technologies:
+    - Azure AI
+    - Azure AI Search
+    - RAG
+    - Orquestación de agentes
+    - Evaluación
+  demoNote: El recorrido fijo usa contenido sintético para enseñar el enrutamiento y la selección de evidencias. No se invoca ningún modelo.
+  walkthrough:
+    - stage: Consulta
+      copy: Una pregunta sintética se parece a otra, pero necesita distinto contexto.
+    - stage: Enrutamiento
+      copy: El orquestador selecciona un agente y recupera evidencias pertinentes.
+    - stage: Revisión
+      copy: La respuesta propuesta se contrasta con sus evidencias.

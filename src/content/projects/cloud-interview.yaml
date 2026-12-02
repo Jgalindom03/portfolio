@@ -1,0 +1,35 @@
+order: 10
+category: professional
+artwork: generic
+en:
+  title: Contextual interview platform on AWS
+  summary: Interview context, grounded questions, response evaluation and conversational workflows based on the professional project in the CV.
+  problem: Interview practice needs to reflect candidate context and support response evaluation.
+  approach: The CV describes a Bedrock and RAG platform. This demo reconstructs its candidate and evaluation journey using local substitutes.
+  result: A separate professional demonstration, distinguished from the source-backed personal interview project. Original code was not supplied.
+  technologies:
+    - Amazon Bedrock
+    - RAG
+    - AWS
+    - Response evaluation
+  demoNote: Reconstructed from the CV; generated responses are local demo content.
+  preview:
+    - Cloud interview
+    - Candidate context → Questions → Review
+    - Grounded conversational practice
+es:
+  title: Plataforma de entrevistas contextual en AWS
+  summary: Contexto de candidatura, preguntas fundamentadas, evaluación de respuestas y conversación basados en el proyecto profesional del CV.
+  problem: La práctica de entrevistas necesita reflejar el contexto de candidatura y evaluar las respuestas.
+  approach: El CV describe una plataforma Bedrock y RAG. La demo reconstruye el recorrido de candidatura y evaluación con sustitutos locales.
+  result: Demostración profesional diferenciada del entrevistador personal respaldado por código. No se ha aportado su implementación original.
+  technologies:
+    - Amazon Bedrock
+    - RAG
+    - AWS
+    - Evaluación de respuestas
+  demoNote: Reconstruido a partir del CV; las respuestas generadas son contenido local de muestra.
+  preview:
+    - Entrevista cloud
+    - Contexto → Preguntas → Revisión
+    - Práctica conversacional contextual

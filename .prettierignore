@@ -1,0 +1,13 @@
+dist
+.astro
+node_modules
+package-lock.json
+test-results
+playwright-report
+blob-report
+.superpowers
+*LICENSE*
+public/licenses
+
+# Legacy markup injected verbatim (inter-tag whitespace is significant)
+/src/demos/ticket-triage/app/body.html

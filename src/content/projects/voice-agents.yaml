@@ -1,0 +1,148 @@
+order: 2
+category: professional
+artwork: voice
+showcase: voice-transcript
+en:
+  title: Voice agents for everyday operations
+  summary: Conversational flows for booking appointments, receiving workshop requests, restaurant reservations and common information.
+  problem: Routine requests arrive in different formats and often need a clean handoff into a calendar or a team workflow.
+  approach: "Connected conversational flows with automation and voice services, shaping each interaction around the task: gather details, confirm intent and summarize the next action."
+  result: Reusable patterns for scheduling, reservations, service intake and information. The portfolio walkthrough is a scripted conversation, not a live voice agent.
+  technologies:
+    - n8n
+    - Vapi
+    - ElevenLabs
+    - Workflow design
+  demoNote: Choose a scenario below to step through a prerecorded conversation. There is no audio connection or external call.
+  walkthrough:
+    - stage: Listen
+      copy: The scripted caller asks to make an appointment or service request.
+    - stage: Understand
+      copy: The flow collects intent and the few details needed for the task.
+    - stage: Hand off
+      copy: A confirmation-ready summary is prepared for the calendar or team.
+  scenarios:
+    - id: appointment
+      name: Appointment
+      turns:
+        - role: assistant
+          text: Hi, I can help find a time. What service do you need?
+        - role: caller
+          text: A consultation next week, preferably in the morning.
+        - role: assistant
+          text: I have Tuesday at 10:30 or Thursday at 09:00. Which works for you?
+        - role: caller
+          text: Tuesday works.
+        - role: assistant
+          text: Done. I’ve prepared the appointment details for confirmation.
+    - id: workshop
+      name: Workshop intake
+      turns:
+        - role: assistant
+          text: Tell me briefly what needs attention.
+        - role: caller
+          text: The engine warning light came on this morning.
+        - role: assistant
+          text: I’ll note the warning light and when it began. Is the vehicle safe to drive?
+        - role: caller
+          text: Yes, but I would like it checked.
+        - role: assistant
+          text: I’ve prepared a service request for the workshop to review.
+    - id: restaurant
+      name: Restaurant booking
+      turns:
+        - role: assistant
+          text: For what day and how many people?
+        - role: caller
+          text: Friday evening for four.
+        - role: assistant
+          text: Do you have a preferred time?
+        - role: caller
+          text: Around eight.
+        - role: assistant
+          text: I’ve prepared a request for Friday at 20:00 for four guests.
+    - id: information
+      name: Information
+      turns:
+        - role: assistant
+          text: What would you like to know?
+        - role: caller
+          text: What time do you open on Saturday?
+        - role: assistant
+          text: The published Saturday hours are 10:00 to 14:00.
+        - role: caller
+          text: Thanks.
+        - role: assistant
+          text: You’re welcome. I can also pass a question to the team if needed.
+es:
+  title: Agentes de voz para operaciones cotidianas
+  summary: Flujos conversacionales para gestionar citas, recibir solicitudes de taller, reservar restaurante y responder preguntas habituales.
+  problem: Las solicitudes rutinarias llegan de muchas formas y suelen necesitar un traspaso ordenado a un calendario o a un equipo.
+  approach: "Conecté flujos conversacionales con automatización y servicios de voz, adaptando cada interacción al objetivo: recopilar datos, confirmar la intención y preparar el siguiente paso."
+  result: Patrones reutilizables para citas, reservas, recepción de solicitudes e información. El recorrido de esta página es un guion, no un agente de voz en vivo.
+  technologies:
+    - n8n
+    - Vapi
+    - ElevenLabs
+    - Diseño de flujos
+  demoNote: Elige un escenario para recorrer una conversación pregrabada. No hay llamada de audio ni conexión externa.
+  walkthrough:
+    - stage: Escuchar
+      copy: La persona del guion pide una cita o inicia una solicitud de servicio.
+    - stage: Entender
+      copy: El flujo recoge la intención y los datos necesarios para la tarea.
+    - stage: Derivar
+      copy: Prepara un resumen para confirmar con el calendario o el equipo.
+  scenarios:
+    - id: appointment
+      name: Cita
+      turns:
+        - role: assistant
+          text: Hola, puedo ayudarte a buscar una hora. ¿Qué servicio necesitas?
+        - role: caller
+          text: Una consulta para la semana que viene, mejor por la mañana.
+        - role: assistant
+          text: Tengo el martes a las 10:30 o el jueves a las 09:00. ¿Qué opción te va mejor?
+        - role: caller
+          text: El martes.
+        - role: assistant
+          text: He preparado los detalles de la cita para confirmar.
+    - id: workshop
+      name: Taller
+      turns:
+        - role: assistant
+          text: Cuéntame brevemente qué le ocurre al vehículo.
+        - role: caller
+          text: Esta mañana se ha encendido un testigo del motor.
+        - role: assistant
+          text: Anoto el testigo y cuándo ha aparecido. ¿Es seguro circular?
+        - role: caller
+          text: Sí, pero quiero que lo reviséis.
+        - role: assistant
+          text: He preparado la solicitud para que el taller la revise.
+    - id: restaurant
+      name: Restaurante
+      turns:
+        - role: assistant
+          text: ¿Para qué día y cuántas personas?
+        - role: caller
+          text: El viernes por la noche para cuatro.
+        - role: assistant
+          text: ¿Tienes una hora preferida?
+        - role: caller
+          text: Sobre las ocho.
+        - role: assistant
+          text: He preparado una solicitud para el viernes a las 20:00 para cuatro personas.
+    - id: information
+      name: Información
+      turns:
+        - role: assistant
+          text: ¿Qué te gustaría saber?
+        - role: caller
+          text: ¿A qué hora abrís el sábado?
+        - role: assistant
+          text: El horario publicado del sábado es de 10:00 a 14:00.
+        - role: caller
+          text: Gracias.
+        - role: assistant
+          text: De nada. Si quieres, también puedo pasar una pregunta al equipo.

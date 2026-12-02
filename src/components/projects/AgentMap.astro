@@ -1,0 +1,29 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const t = getDictionary(Astro.props.lang);
+const agents = [1, 2, 3, 4, 5];
+---
+
+<div class="agent-map" role="img" aria-label={t.agentMap.label}>
+  <p class="map-label">{t.agentMap.caption}</p>
+  <div class="map-source">{t.agentMap.source}</div>
+  <div class="map-connectors" aria-hidden="true">
+    {agents.map(() => (
+      <span />
+    ))}
+  </div>
+  <div class="map-agents">
+    {agents.map((n) => (
+      <span>
+        {t.agentMap.specialist} {n}
+      </span>
+    ))}
+  </div>
+  <div class="map-output">{t.agentMap.output}</div>
+</div>

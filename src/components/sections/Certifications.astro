@@ -1,0 +1,83 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import type { getBadges, getCourses } from "../../lib/content";
+import { links } from "../../lib/site";
+import Icon from "../Icon.astro";
+import IssuerMark from "../IssuerMark.astro";
+
+interface Props {
+  lang: Locale;
+  badges: Awaited<ReturnType<typeof getBadges>>;
+  courses: Awaited<ReturnType<typeof getCourses>>;
+}
+
+const { lang, badges, courses } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section
+  class="section certification-section"
+  id="certifications"
+  aria-labelledby="certifications-title"
+>
+  <div class="section-heading section-heading-wide">
+    <div>
+      <p class="section-eyebrow">{t.certifications.eyebrow}</p>
+      <h2 id="certifications-title">{t.certifications.title}</h2>
+    </div>
+    <p class="section-intro">{t.certifications.intro}</p>
+  </div>
+  <ul class="verified-badge-grid">
+    {badges.map((badge) => (
+      <li>
+        <a
+          class="verified-badge-card"
+          href={badge.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${badge.name} — ${t.certifications.verify}`}
+        >
+          <span class="verified-badge-art">
+            <img src={badge.image} alt="" loading="lazy" />
+          </span>
+          <span class="verified-badge-copy">
+            <strong>{badge.name}</strong>
+            <small>{badge.issuer}</small>
+            <time>{badge.date}</time>
+          </span>
+          <span class="verified-badge-link">
+            {t.certifications.verify}
+            <Icon name="arrow" />
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="credly-profile-link">
+    <a href={links.credlyProfile} target="_blank" rel="noopener noreferrer">
+      {t.certifications.profileLabel}
+      <Icon name="arrow" />
+    </a>
+  </p>
+  <div class="additional-certificates">
+    <div class="additional-certificates-heading">
+      <h3>{t.certifications.additionalTitle}</h3>
+      <p>{t.certifications.additionalIntro}</p>
+    </div>
+    <ul class="certificate-list">
+      {courses.map((course) => (
+        <li class="certificate-item">
+          <span class="issuer-box">
+            <IssuerMark icon={course.icon} />
+          </span>
+          <span class="certificate-name">
+            {course.name}
+            <small class="issuer-line">{course.issuer}</small>
+          </span>
+          <time>{course.date}</time>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

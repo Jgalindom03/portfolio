@@ -1,0 +1,34 @@
+---
+import type { Locale } from "../../i18n";
+import { getDictionary } from "../../i18n/ui";
+import Icon from "../Icon.astro";
+
+interface Props {
+  lang: Locale;
+  employers: number;
+  builds: number;
+  credentials: number;
+}
+
+const { lang, employers, builds, credentials } = Astro.props;
+const t = getDictionary(lang);
+---
+
+<section class="proof-strip" aria-label={t.proof.label}>
+  <div>
+    <strong>{employers}</strong>
+    <span>{t.proof.employers}</span>
+  </div>
+  <div>
+    <strong>{builds}</strong>
+    <span>{t.proof.builds}</span>
+  </div>
+  <div>
+    <strong>{credentials}</strong>
+    <span>{t.proof.credentials}</span>
+  </div>
+  <a href="#experience">
+    {t.proof.explore}
+    <Icon name="arrow" />
+  </a>
+</section>
